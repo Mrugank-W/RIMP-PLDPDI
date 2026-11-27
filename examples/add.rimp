@@ -1,0 +1,4 @@
+// Addition: main(m, n) = m + n   (built-in arithmetic, so trivial)
+proc main(m, n) {
+  return m + n;
+}

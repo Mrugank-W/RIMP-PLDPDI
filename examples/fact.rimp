@@ -1,0 +1,11 @@
+// Factorial by plain recursion: main(n) = n!
+proc fact(n) {
+  if n == 0 {
+    return 1;
+  }
+  return n * fact(n - 1);
+}
+
+proc main(n) {
+  return fact(n);
+}

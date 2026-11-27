@@ -1,0 +1,20 @@
+// DISTINCTIVE FEATURE: aliasing through `ref` parameters.
+//
+// bump(ref a, ref b) does  a := a + 1;  then  b := b + 10;
+//
+//   bump(x, y)  with two different variables: x grows by 1, y grows by 10.
+//   bump(z, z)  passes the SAME variable twice, so a and b are two names for
+//               one cell and the two updates compose: z grows by 11.
+//
+// (With ordinary call-by-value, bump could never change z at all.)
+// main(m) = m + 11.
+proc bump(ref a, ref b) {
+  a := a + 1;
+  b := b + 10;
+}
+
+proc main(m) {
+  var z := m;
+  bump(z, z);
+  return z;
+}

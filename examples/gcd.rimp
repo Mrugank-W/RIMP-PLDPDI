@@ -1,0 +1,30 @@
+// DISTINCTIVE FEATURE: `ref` parameters as out-parameters.
+//
+// divmod(a, b, ref q, ref r) computes quotient and remainder of a / b and
+// writes BOTH results into the caller's variables.  A procedure can only
+// `return` one number, so ref parameters are how RIMP returns several.
+// main(m, n) = gcd(m, n) by Euclid's algorithm, built on divmod.
+// (b must be > 0 when divmod is called; gcd guarantees that.)
+proc divmod(a, b, ref q, ref r) {
+  q := 0;
+  r := a;
+  while r >= b {
+    r := r - b;
+    q := q + 1;
+  }
+}
+
+proc gcd(a, b) {
+  while b > 0 {
+    var q := 0;
+    var r := 0;
+    divmod(a, b, q, r);
+    a := b;
+    b := r;
+  }
+  return a;
+}
+
+proc main(m, n) {
+  return gcd(m, n);
+}

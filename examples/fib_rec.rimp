@@ -1,0 +1,12 @@
+// Fibonacci by the textbook (exponential-time) double recursion.
+// Fine for small n; use fib.rimp for larger inputs.
+proc fib(n) {
+  if n < 2 {
+    return n;
+  }
+  return fib(n - 1) + fib(n - 2);
+}
+
+proc main(n) {
+  return fib(n);
+}

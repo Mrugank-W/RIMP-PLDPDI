@@ -1,0 +1,12 @@
+// Half: main(n) = floor(n / 2), WITHOUT the built-in '/'.
+// Subtract 2 repeatedly and count how many times we managed to.
+// Parameters are mutable local variables (call by value), so we may
+// update n in place.
+proc main(n) {
+  var r := 0;
+  while n >= 2 {
+    n := n - 2;
+    r := r + 1;
+  }
+  return r;
+}

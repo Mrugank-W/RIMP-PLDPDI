@@ -1,0 +1,18 @@
+// Fibonacci in linear time: main(n) = F_n  with F_0 = 0, F_1 = 1.
+// `step` advances the pair (a, b) = (F_k, F_{k+1}) to (F_{k+1}, F_{k+2}).
+// Both parameters are `ref`, so `step` updates the CALLER's variables.
+proc step(ref a, ref b) {
+  var t := a + b;
+  a := b;
+  b := t;
+}
+
+proc main(n) {
+  var a := 0;
+  var b := 1;
+  while n > 0 {
+    step(a, b);
+    n := n - 1;
+  }
+  return a;
+}
